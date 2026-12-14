@@ -19,6 +19,9 @@ jobs:
           gradle-version: '8.10.2'
       - name: Extract source
         run: unzip -q necromancer-mod-src.zip
+      - name: Fix Minecraft 1.21.1 TamableAnimal import
+        working-directory: necromancer
+        run: sed -i 's/net\.minecraft\.world\.entity\.animal\.TamableAnimal/net.minecraft.world.entity.TamableAnimal/' src/main/java/dev/necromancer/server/Minions.java
       - name: Build mod
         working-directory: necromancer
         run: gradle build --no-daemon
